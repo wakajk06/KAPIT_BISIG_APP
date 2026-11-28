@@ -1,0 +1,42 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "CreateAccountPage",
+            "request": "launch",
+            "mainClass": "CreateAccountPage",
+            "projectName": "PeaceAndJustice_feef3238"
+        },
+        {
+            "type": "java",
+            "name": "HomePage",
+            "request": "launch",
+            "mainClass": "HomePage",
+            "projectName": "PeaceAndJustice_feef3238"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "SecondMain",
+            "request": "launch",
+            "mainClass": "SecondMain",
+            "projectName": "PeaceAndJustice_feef3238"
+        },
+        {
+            "type": "java",
+            "name": "WelcomePage",
+            "request": "launch",
+            "mainClass": "WelcomePage",
+            "projectName": "PeaceAndJustice_feef3238"
+        }
+    ]
+}
