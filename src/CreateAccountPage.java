@@ -343,7 +343,7 @@ public class CreateAccountPage extends javax.swing.JFrame {
             // TODO: validate & save to database
             // For now, navigate to HomePage on account creation
             dispose();
-            new HomePage().setVisible(true);
+            new HomePage(fullName.getText().trim()).setVisible(true);
         });
         content.add(createBtn);
         y += 46 + 18;

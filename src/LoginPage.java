@@ -234,7 +234,7 @@ public class LoginPage extends javax.swing.JFrame {
             // TODO: validate credentials against database
             // For now, navigate straight to HomePage
             dispose();
-            new HomePage().setVisible(true);
+            new HomePage(usernameField.getText().trim()).setVisible(true);
         });
         root.add(loginBtn);
 

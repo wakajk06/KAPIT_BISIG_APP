@@ -42,7 +42,14 @@ public class HomePage extends javax.swing.JFrame {
         }
     }
 
+    private String userName = "User";
+
     public HomePage() {
+        this("User");
+    }
+
+    public HomePage(String userName) {
+        this.userName = (userName == null || userName.isBlank()) ? "User" : userName;
         initComponents();
         setTitle("KAPITBISIG - Home");
         setSize(400, 844);
@@ -257,6 +264,71 @@ public class HomePage extends javax.swing.JFrame {
         tagline2.setFont(new Font("Arial", Font.PLAIN, 8));
         tagline2.setBounds(bx, 72, 300, 16);
         header.add(tagline2);
+
+        // ── Profile avatar (top-right of header) ─────────────────────────────
+        // Load avatar image once before the panel is built
+        final Image avatarImg;
+        {
+            // Try ICON_DIR first, then absolute fallback paths
+            String[] avatarPaths = {
+                ICON_DIR + "avatar.png",
+                "C:/Users/kristine cassandra/OneDrive/Pictures/Documents/NetBeansProjects/PeaceAndJustice/src/icons/avatar.png"
+            };
+            Image tmp = null;
+            for (String p : avatarPaths) {
+                File f = new File(p);
+                if (f.exists()) {
+                    tmp = new ImageIcon(f.getAbsolutePath()).getImage();
+                    break;
+                }
+            }
+            avatarImg = tmp;
+        }
+
+        JPanel profileBtn = new JPanel(null) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON);
+                int w = getWidth(), h = getHeight();
+                // Circular clip
+                g2.setClip(new java.awt.geom.Ellipse2D.Float(0, 0, w, h));
+                if (avatarImg != null) {
+                    g2.drawImage(avatarImg, 0, 0, w, h, null);
+                } else {
+                    // Fallback: gray circle
+                    g2.setColor(new Color(150, 150, 160));
+                    g2.fillOval(0, 0, w, h);
+                }
+                // White border ring
+                g2.setClip(null);
+                g2.setColor(new Color(255, 255, 255, 160));
+                g2.setStroke(new java.awt.BasicStroke(2f));
+                g2.drawOval(1, 1, w - 2, h - 2);
+                g2.dispose();
+            }
+        };
+        profileBtn.setBounds(302, 30, 54, 54);
+        profileBtn.setOpaque(false);
+        profileBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        profileBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                // TODO: open ProfilePage when ready
+                JOptionPane.showMessageDialog(HomePage.this,
+                        "Profile page coming soon!", "Profile",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
+        header.add(profileBtn);
+
+        // Full name label — centred under avatar
+        JLabel nameLabel = new JLabel(userName, SwingConstants.CENTER);
+        nameLabel.setForeground(Color.WHITE);
+        nameLabel.setFont(new Font("Arial", Font.BOLD, 10));
+        nameLabel.setBounds(274, 86, 110, 16);
+        header.add(nameLabel);
 
         root.add(header);
 
