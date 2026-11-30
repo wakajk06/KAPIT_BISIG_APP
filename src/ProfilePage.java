@@ -202,7 +202,7 @@ public class ProfilePage extends javax.swing.JFrame {
         content.setBackground(CREAM_BG);
         content.setOpaque(true);
 
-        int y = 20;
+        int y = 10;
 
         // ── Avatar circle ─────────────────────────────────────────────────────
         final Image avatarImg;
@@ -244,7 +244,7 @@ public class ProfilePage extends javax.swing.JFrame {
         avatarPanel.setBounds(avatarX, y, avatarSize, avatarSize);
         avatarPanel.setOpaque(false);
         content.add(avatarPanel);
-        y += avatarSize + 12;
+        y += avatarSize + 8;
 
         // Full name below avatar
         String displayName = fullName.isEmpty() ? username : fullName;
@@ -253,10 +253,10 @@ public class ProfilePage extends javax.swing.JFrame {
         nameDisplay.setFont(new Font("Arial", Font.BOLD, 18));
         nameDisplay.setBounds(20, y, 360, 26);
         content.add(nameDisplay);
-        y += 26 + 20;
+        y += 26 + 12;
 
         // ── Info fields ───────────────────────────────────────────────────────
-        int LX = 24, FX = 24, FW = 352, FH = 38, GAP = 4, SGAP = 14;
+        int LX = 24, FX = 24, FW = 352, FH = 36, GAP = 2, SGAP = 8;
 
         // Full Name
         content.add(lbl("Full Name")).setBounds(LX, y, 300, 16);
@@ -312,7 +312,7 @@ public class ProfilePage extends javax.swing.JFrame {
         JTextField ctField = infoField(city);
         ctField.setBounds(FX, y, FW, FH);
         content.add(ctField);
-        y += FH + 24;
+        y += FH + 16;
 
         // ── Log out button ────────────────────────────────────────────────────
         JPanel logoutBtn = new JPanel(null) {
@@ -337,7 +337,7 @@ public class ProfilePage extends javax.swing.JFrame {
         logoutLbl.setBounds(0, 0, btnW, btnH);
         logoutBtn.add(logoutLbl);
 
-        logoutBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+        java.awt.event.MouseAdapter logoutClick = new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
                 // Log out: close all windows and return to WelcomePage
@@ -348,30 +348,23 @@ public class ProfilePage extends javax.swing.JFrame {
                 }
                 new WelcomePage().setVisible(true);
             }
-        });
+        };
+        logoutBtn.addMouseListener(logoutClick);
+        logoutLbl.addMouseListener(logoutClick);
         content.add(logoutBtn);
-        y += btnH + 80;  // extra space before wave footer
+        y += btnH + 70;
 
         // Set total content panel height
         content.setPreferredSize(new Dimension(400, y));
 
         // ── Scroll pane ───────────────────────────────────────────────────────
         JScrollPane scroll = new JScrollPane(content,
-                JScrollPane.VERTICAL_SCROLLBAR_NEVER,
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
                 JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scroll.setBounds(0, 70, 400, 844 - 70);
+        scroll.setBounds(0, 70, 400, 844 - 70 - 88);
         scroll.setBorder(null);
         scroll.getViewport().setBackground(CREAM_BG);
-        scroll.addMouseWheelListener(evt -> {
-            int notches = evt.getWheelRotation();
-            JScrollBar sb = scroll.getVerticalScrollBar();
-            sb.setValue(sb.getValue() + notches * 16);
-        });
-        content.addMouseWheelListener(evt -> {
-            int notches = evt.getWheelRotation();
-            JScrollBar sb = scroll.getVerticalScrollBar();
-            sb.setValue(sb.getValue() + notches * 16);
-        });
+        scroll.setWheelScrollingEnabled(true);
 
         root.add(scroll);
 

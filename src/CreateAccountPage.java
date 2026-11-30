@@ -347,18 +347,44 @@ public class CreateAccountPage extends javax.swing.JFrame {
         RoundButton createBtn = new RoundButton("CREATE ACCOUNT", BLUE_BTN);
         createBtn.setBounds(50, y, 300, 46);
         createBtn.addActionListener(e -> {
-            // TODO: validate & save to database
-            // For now, navigate to HomePage on account creation
+            String name = fullName.getText().trim();
+            String mail = email.getText().trim();
+            String user = username.getText().trim();
+            String phone = mobile.getText().trim();
+            String pass = new String(password.getPassword());
+            String house = street.getText().trim();
+            String brgy = barangay.getText().trim();
+            String place = city.getText().trim();
+
+            java.util.List<String> missing = new java.util.ArrayList<>();
+            if (name.isEmpty()) missing.add("Full Name");
+            if (mail.isEmpty()) missing.add("Email Address");
+            if (user.isEmpty()) missing.add("Username");
+            if (phone.isEmpty()) missing.add("Mobile Number");
+            if (pass.isEmpty()) missing.add("Password");
+            if (house.isEmpty()) missing.add("House No. / Street");
+            if (brgy.isEmpty()) missing.add("Barangay");
+            if (place.isEmpty()) missing.add("City / Municipality");
+
+            if (!missing.isEmpty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Please complete all required information:\n- " + String.join("\n- ", missing),
+                        "Create Account",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            if (AccountStore.usernameExists(user)) {
+                JOptionPane.showMessageDialog(this,
+                        "That username is already used. Choose another one.",
+                        "Create Account",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            AccountStore.add(new AccountStore.Account(
+                    name, user, mail, phone, pass, house, brgy, place));
             dispose();
-            new HomePage(
-                fullName.getText().trim(),
-                username.getText().trim(),
-                email.getText().trim(),
-                mobile.getText().trim(),
-                street.getText().trim(),
-                barangay.getText().trim(),
-                city.getText().trim()
-            ).setVisible(true);
+            new HomePage(name, user, mail, phone, house, brgy, place).setVisible(true);
         });
         content.add(createBtn);
         y += 46 + 18;

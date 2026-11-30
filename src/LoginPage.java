@@ -231,10 +231,33 @@ public class LoginPage extends javax.swing.JFrame {
         RoundButton loginBtn = new RoundButton("LOG IN", BLUE_BTN);
         loginBtn.setBounds(100, 390, 200, 46);
         loginBtn.addActionListener(e -> {
-            // TODO: validate credentials against database
-            // For now, navigate straight to HomePage
+            String username = usernameField.getText().trim();
+            String password = new String(passwordField.getPassword());
+            if (username.isEmpty() || password.isEmpty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Enter your username and password.",
+                        "Log In",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            AccountStore.Account account = AccountStore.login(username, password);
+            if (account == null) {
+                JOptionPane.showMessageDialog(this,
+                        "No account matches that username and password.\nCreate an account first.",
+                        "Log In",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
             dispose();
-            new HomePage(usernameField.getText().trim()).setVisible(true);
+            new HomePage(
+                    account.fullName,
+                    account.username,
+                    account.email,
+                    account.mobile,
+                    account.street,
+                    account.barangay,
+                    account.city
+            ).setVisible(true);
         });
         root.add(loginBtn);
 

@@ -30,8 +30,8 @@ public class WelcomePage extends javax.swing.JFrame {
         jLabel1.setText("");
 
         Timer timer = new Timer(5000, e -> {
-            dispose();
             new SecondMain().setVisible(true);
+            dispose();
         });
         timer.setRepeats(false);
         timer.start();

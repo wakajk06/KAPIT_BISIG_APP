@@ -29,8 +29,19 @@ public class SecondMain extends javax.swing.JFrame {
         Image img = new ImageIcon("C:/Users/kristine cassandra/Downloads/SecondPage.png").getImage();
         
         jLabel1.setIcon(new ImageIcon(img.getScaledInstance(390, 844, Image.SCALE_SMOOTH)));
-        
         jLabel1.setText("");
+
+        // The picture fills the window. Ignore clicks on it so the buttons can be pressed.
+        javax.swing.JLabel background = new javax.swing.JLabel() {
+            @Override
+            public boolean contains(int x, int y) {
+                return false;
+            }
+        };
+        background.setIcon(jLabel1.getIcon());
+        getContentPane().remove(jLabel1);
+        jLabel1 = background;
+        getContentPane().add(jLabel1);
 
         jButton1.setText("Login");
         jButton2.setText("Create Account");
@@ -51,7 +62,9 @@ public class SecondMain extends javax.swing.JFrame {
         jLabel1.setBounds(5, 0, 390, 844);
         jButton1.setBounds(90, 490, 220, 46);
         jButton2.setBounds(90, 548, 220, 46);
-        getContentPane().setComponentZOrder(jLabel1, getContentPane().getComponentCount() - 1);
+        getContentPane().setComponentZOrder(jButton1, 0);
+        getContentPane().setComponentZOrder(jButton2, 1);
+        getContentPane().setComponentZOrder(jLabel1, 2);
         setSize(400, 844);
     }
 
