@@ -370,9 +370,15 @@ public class HomePage extends javax.swing.JFrame {
 
         for (int i = 0; i < services.length; i++) {
             final String svcName = services[i][1];
-            JPanel btn = makeServiceButton(services[i][0], svcName, () -> JOptionPane.showMessageDialog(this,
-                    svcName + " section coming soon!", svcName,
-                    JOptionPane.INFORMATION_MESSAGE));
+            JPanel btn = makeServiceButton(services[i][0], svcName, () -> {
+                if ("Emergency".equals(svcName)) {
+                    new EmergencyPage().setVisible(true);
+                } else {
+                    JOptionPane.showMessageDialog(this,
+                            svcName + " section coming soon!", svcName,
+                            JOptionPane.INFORMATION_MESSAGE);
+                }
+            });
             btn.setBounds(bStartX, bStartY + i * (bh + bSpacing), bw, bh);
             root.add(btn);
         }
