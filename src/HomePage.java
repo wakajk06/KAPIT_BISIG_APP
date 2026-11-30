@@ -42,14 +42,35 @@ public class HomePage extends javax.swing.JFrame {
         }
     }
 
-    private String userName = "User";
+    // ── User data passed from login/create account ────────────────────────────
+    private String userName    = "User";
+    private String userUsername = "";
+    private String userEmail    = "";
+    private String userMobile   = "";
+    private String userStreet   = "";
+    private String userBarangay = "";
+    private String userCity     = "";
 
+    /** No-arg fallback */
     public HomePage() {
-        this("User");
+        this("User", "", "", "", "", "", "");
     }
 
+    /** Called from LoginPage – only username known */
     public HomePage(String userName) {
-        this.userName = (userName == null || userName.isBlank()) ? "User" : userName;
+        this(userName, userName, "", "", "", "", "");
+    }
+
+    /** Full constructor – called from CreateAccountPage */
+    public HomePage(String userName, String username, String email,
+                    String mobile, String street, String barangay, String city) {
+        this.userName    = (userName == null || userName.isBlank()) ? "User" : userName.trim();
+        this.userUsername = username  == null ? "" : username.trim();
+        this.userEmail    = email     == null ? "" : email.trim();
+        this.userMobile   = mobile    == null ? "" : mobile.trim();
+        this.userStreet   = street    == null ? "" : street.trim();
+        this.userBarangay = barangay  == null ? "" : barangay.trim();
+        this.userCity     = city      == null ? "" : city.trim();
         initComponents();
         setTitle("KAPITBISIG - Home");
         setSize(400, 844);
@@ -315,10 +336,9 @@ public class HomePage extends javax.swing.JFrame {
         profileBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
-                // TODO: open ProfilePage when ready
-                JOptionPane.showMessageDialog(HomePage.this,
-                        "Profile page coming soon!", "Profile",
-                        JOptionPane.INFORMATION_MESSAGE);
+                new ProfilePage(userName, userUsername, userEmail,
+                        userMobile, userStreet, userBarangay, userCity)
+                        .setVisible(true);
             }
         });
         header.add(profileBtn);

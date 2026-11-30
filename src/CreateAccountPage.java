@@ -288,6 +288,13 @@ public class CreateAccountPage extends javax.swing.JFrame {
         content.add(username);
         y += FH + SGAP;
 
+        content.add(lbl("Mobile Number")).setBounds(LX, y, 200, 18);
+        y += 18 + GAP;
+        PlaceholderField mobile = new PlaceholderField("Enter your mobile number");
+        mobile.setBounds(FX, y, FW, FH);
+        content.add(mobile);
+        y += FH + SGAP;
+
         content.add(lbl("Password")).setBounds(LX, y, 200, 18);
         y += 18 + GAP;
         PlaceholderPasswordField password = new PlaceholderPasswordField("Create a Password");
@@ -343,7 +350,15 @@ public class CreateAccountPage extends javax.swing.JFrame {
             // TODO: validate & save to database
             // For now, navigate to HomePage on account creation
             dispose();
-            new HomePage(fullName.getText().trim()).setVisible(true);
+            new HomePage(
+                fullName.getText().trim(),
+                username.getText().trim(),
+                email.getText().trim(),
+                mobile.getText().trim(),
+                street.getText().trim(),
+                barangay.getText().trim(),
+                city.getText().trim()
+            ).setVisible(true);
         });
         content.add(createBtn);
         y += 46 + 18;
