@@ -373,6 +373,17 @@ public class HomePage extends javax.swing.JFrame {
             JPanel btn = makeServiceButton(services[i][0], svcName, () -> {
                 if ("Emergency".equals(svcName)) {
                     new EmergencyPage().setVisible(true);
+                } else if ("Healthcare".equals(svcName)) {
+                    new HealthcarePage(userStreet, userBarangay, userCity).setVisible(true);
+                } else if ("Legal Aid".equals(svcName)) {
+                    String address = userStreet;
+                    if (!userBarangay.isEmpty()) {
+                        address = address.isEmpty() ? userBarangay : address + ", " + userBarangay;
+                    }
+                    if (!userCity.isEmpty()) {
+                        address = address.isEmpty() ? userCity : address + ", " + userCity;
+                    }
+                    new LegalAidPage(userUsername, userName, address, userMobile).setVisible(true);
                 } else {
                     JOptionPane.showMessageDialog(this,
                             svcName + " section coming soon!", svcName,
