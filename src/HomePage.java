@@ -377,14 +377,9 @@ public class HomePage extends javax.swing.JFrame {
                 } else if ("Healthcare".equals(svcName)) {
                     new HealthcarePage(userStreet, userBarangay, userCity).setVisible(true);
                 } else if ("Legal Aid".equals(svcName)) {
-                    String address = userStreet;
-                    if (!userBarangay.isEmpty()) {
-                        address = address.isEmpty() ? userBarangay : address + ", " + userBarangay;
-                    }
-                    if (!userCity.isEmpty()) {
-                        address = address.isEmpty() ? userCity : address + ", " + userCity;
-                    }
-                    new LegalAidPage(userUsername, userName, address, userMobile).setVisible(true);
+                    new LegalAidPage(userUsername, userName, fullAddress(), userMobile).setVisible(true);
+                } else if ("Reports".equals(svcName)) {
+                    new ReportPage(userUsername, userName, fullAddress()).setVisible(true);
                 } else if ("About".equals(svcName)) {
                     new AboutPage().setVisible(true);
                 } else {
@@ -463,6 +458,17 @@ public class HomePage extends javax.swing.JFrame {
         root.add(waveFooter);
 
         setContentPane(root);
+    }
+
+    private String fullAddress() {
+        String address = userStreet;
+        if (!userBarangay.isEmpty()) {
+            address = address.isEmpty() ? userBarangay : address + ", " + userBarangay;
+        }
+        if (!userCity.isEmpty()) {
+            address = address.isEmpty() ? userCity : address + ", " + userCity;
+        }
+        return address;
     }
 
     public static void main(String[] args) {
