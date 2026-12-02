@@ -246,6 +246,20 @@ public final class LegalAidStore {
         saveProviders();
     }
 
+    public static synchronized void deleteApplication(Application app) {
+        if (app == null) {
+            return;
+        }
+        applications.remove(app);
+        saveApps();
+        if (consultations.removeIf(item -> app.reference.equals(item.reference))) {
+            saveConsults();
+        }
+        if (notices.removeIf(notice -> app.reference.equals(notice.reference))) {
+            saveNotices();
+        }
+    }
+
     public static synchronized List<Provider> allProviders() {
         return new ArrayList<>(providers);
     }

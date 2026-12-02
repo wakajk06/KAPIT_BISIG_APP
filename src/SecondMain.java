@@ -23,12 +23,13 @@ public class SecondMain extends javax.swing.JFrame {
      * Creates new form SecondMain
      */
     public SecondMain() {
+        setUndecorated(true);
         initComponents();
         setLocationRelativeTo(null);
         
         Image img = new ImageIcon("C:/Users/kristine cassandra/Downloads/SecondPage.png").getImage();
         
-        jLabel1.setIcon(new ImageIcon(img.getScaledInstance(390, 844, Image.SCALE_SMOOTH)));
+        jLabel1.setIcon(new ImageIcon(img.getScaledInstance(400, 844, Image.SCALE_SMOOTH)));
         jLabel1.setText("");
 
         // The picture fills the window. Ignore clicks on it so the buttons can be pressed.
@@ -59,13 +60,15 @@ public class SecondMain extends javax.swing.JFrame {
         });
 
         getContentPane().setLayout(null);
-        jLabel1.setBounds(5, 0, 390, 844);
+        getContentPane().setBackground(new java.awt.Color(26, 35, 80));
+        jLabel1.setBounds(0, 0, 400, 844);
         jButton1.setBounds(90, 490, 220, 46);
         jButton2.setBounds(90, 548, 220, 46);
         getContentPane().setComponentZOrder(jButton1, 0);
         getContentPane().setComponentZOrder(jButton2, 1);
         getContentPane().setComponentZOrder(jLabel1, 2);
         setSize(400, 844);
+        WindowChrome.attachDragAndClose(this, false);
     }
 
     /**

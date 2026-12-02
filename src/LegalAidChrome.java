@@ -17,6 +17,7 @@ final class LegalAidChrome {
         frame.setSize(400, 844);
         frame.setResizable(false);
         frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        WindowChrome.makeBorderless(frame);
         frame.setLocationRelativeTo(null);
     }
 
@@ -86,7 +87,7 @@ final class LegalAidChrome {
                 ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         scroll.setBorder(null);
         scroll.getViewport().setBackground(CREAM_BG);
-        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        WindowChrome.hideScrollbar(scroll);
         return scroll;
     }
 

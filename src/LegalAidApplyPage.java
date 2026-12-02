@@ -90,19 +90,14 @@ public class LegalAidApplyPage extends JFrame {
                 docs.setText(file.getAbsolutePath());
             }
         });
-        y += 24;
-
-        JScrollPane scroll = LegalAidChrome.scroll(form, y + 40);
-        scroll.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-        enableWheel(scroll, form);
-
+        y += 46;
         JButton send = LegalAidChrome.button("Submit Application");
+        send.setBounds(12, y, 348, 42);
         send.addActionListener(e -> submit(name, age, gender, addr, phone, job, income, household, dependents, concern, problem, docs));
-        JPanel bottom = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 0, 10));
-        bottom.setBackground(LegalAidChrome.CREAM_BG);
-        bottom.setPreferredSize(new java.awt.Dimension(400, 64));
-        send.setPreferredSize(new java.awt.Dimension(340, 42));
-        bottom.add(send);
+        form.add(send);
+        y += 180;
+
+        JScrollPane scroll = LegalAidChrome.scroll(form, y);
 
         JPanel header = LegalAidChrome.header(this, "Apply for Legal Aid");
         header.setPreferredSize(new java.awt.Dimension(400, 70));
@@ -111,20 +106,7 @@ public class LegalAidApplyPage extends JFrame {
         page.setBackground(LegalAidChrome.CREAM_BG);
         page.add(header, java.awt.BorderLayout.NORTH);
         page.add(scroll, java.awt.BorderLayout.CENTER);
-        page.add(bottom, java.awt.BorderLayout.SOUTH);
         setContentPane(page);
-    }
-
-    private static void enableWheel(JScrollPane scroll, Component component) {
-        component.addMouseWheelListener(e -> {
-            JScrollBar bar = scroll.getVerticalScrollBar();
-            bar.setValue(bar.getValue() + e.getUnitsToScroll() * 12);
-        });
-        if (component instanceof java.awt.Container container) {
-            for (Component child : container.getComponents()) {
-                enableWheel(scroll, child);
-            }
-        }
     }
 
     private void submit(JTextField name, JTextField age, JComboBox<String> gender, JTextField address,

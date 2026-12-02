@@ -61,6 +61,7 @@ public class ProfilePage extends javax.swing.JFrame {
         setSize(400, 844);
         setResizable(false);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowChrome.makeBorderless(this);
         setLocationRelativeTo(null);
     }
 
@@ -364,7 +365,7 @@ public class ProfilePage extends javax.swing.JFrame {
         scroll.setBounds(0, 70, 400, 844 - 70 - 88);
         scroll.setBorder(null);
         scroll.getViewport().setBackground(CREAM_BG);
-        scroll.setWheelScrollingEnabled(true);
+        WindowChrome.hideScrollbar(scroll);
 
         root.add(scroll);
 

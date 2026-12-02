@@ -81,6 +81,7 @@ public class HealthcarePage extends JFrame {
         setSize(400, 844);
         setResizable(false);
         setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        WindowChrome.makeBorderless(this);
         setLocationRelativeTo(null);
     }
 
@@ -137,7 +138,7 @@ public class HealthcarePage extends JFrame {
                 ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         scroll.setBorder(null);
         scroll.getViewport().setBackground(CREAM_BG);
-        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        WindowChrome.hideScrollbar(scroll);
 
         root.add(header, BorderLayout.NORTH);
         root.add(scroll, BorderLayout.CENTER);

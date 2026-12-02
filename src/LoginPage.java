@@ -26,6 +26,7 @@ public class LoginPage extends javax.swing.JFrame {
         setSize(400, 844);
         setResizable(false);
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        WindowChrome.makeBorderless(this);
         setLocationRelativeTo(null);
     }
 

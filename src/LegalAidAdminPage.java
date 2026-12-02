@@ -80,8 +80,8 @@ public class LegalAidAdminPage extends JFrame {
         Runnable fill = () -> fillApps(list, search.getText(), String.valueOf(category.getSelectedItem()), String.valueOf(status.getSelectedItem()));
         filter.addActionListener(e -> fill.run());
         fill.run();
-        JScrollPane scroll = LegalAidChrome.scroll(list, 900);
-        scroll.setBounds(0, 152, 400, 560);
+        JScrollPane scroll = LegalAidChrome.scroll(list, Math.max(list.getPreferredSize().height, 400));
+        scroll.setBounds(0, 152, 400, 680);
         root.add(scroll);
         show(root);
     }
@@ -105,12 +105,21 @@ public class LegalAidAdminPage extends JFrame {
                 continue;
             }
             JButton open = LegalAidChrome.button(app.reference + "  " + app.fullName);
-            open.setBounds(12, y, 350, 36);
+            open.setBounds(12, y, 258, 36);
             open.addActionListener(e -> new LegalAidReviewPage(app.reference).setVisible(true));
+            JButton delete = LegalAidChrome.button("Delete");
+            delete.setBounds(276, y, 86, 36);
+            delete.addActionListener(e -> {
+                if (LegalAidChrome.confirm(this, "Delete application " + app.reference + "?")) {
+                    LegalAidStore.deleteApplication(app);
+                    fillApps(list, query, category, status);
+                }
+            });
             JLabel line = new JLabel(app.status + "  |  " + app.concern);
             line.setFont(new Font("Arial", Font.PLAIN, 11));
             line.setBounds(12, y + 38, 350, 16);
             list.add(open);
+            list.add(delete);
             list.add(line);
             y += 60;
         }
@@ -185,7 +194,7 @@ public class LegalAidAdminPage extends JFrame {
             y += 46;
         }
         JScrollPane scroll = LegalAidChrome.scroll(list, Math.max(y + 20, 500));
-        scroll.setBounds(0, 78, 400, 640);
+        scroll.setBounds(0, 78, 400, 754);
         root.add(scroll);
         show(root);
     }
@@ -222,7 +231,7 @@ public class LegalAidAdminPage extends JFrame {
             y += 42;
         }
         JScrollPane scroll = LegalAidChrome.scroll(list, Math.max(y + 20, 500));
-        scroll.setBounds(0, 126, 400, 580);
+        scroll.setBounds(0, 126, 400, 706);
         root.add(scroll);
         show(root);
     }

@@ -6,16 +6,9 @@
     "configurations": [
         {
             "type": "java",
-            "name": "CreateAccountPage",
+            "name": "WelcomePage",
             "request": "launch",
-            "mainClass": "CreateAccountPage",
-            "projectName": "PeaceAndJustice_feef3238"
-        },
-        {
-            "type": "java",
-            "name": "HomePage",
-            "request": "launch",
-            "mainClass": "HomePage",
+            "mainClass": "WelcomePage",
             "projectName": "PeaceAndJustice_feef3238"
         },
         {
@@ -33,9 +26,23 @@
         },
         {
             "type": "java",
-            "name": "WelcomePage",
+            "name": "CreateAccountPage",
             "request": "launch",
-            "mainClass": "WelcomePage",
+            "mainClass": "CreateAccountPage",
+            "projectName": "PeaceAndJustice_feef3238"
+        },
+        {
+            "type": "java",
+            "name": "HomePage",
+            "request": "launch",
+            "mainClass": "HomePage",
+            "projectName": "PeaceAndJustice_feef3238"
+        },
+        {
+            "type": "java",
+            "name": "AboutPage",
+            "request": "launch",
+            "mainClass": "AboutPage",
             "projectName": "PeaceAndJustice_feef3238"
         }
     ]

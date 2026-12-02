@@ -76,6 +76,7 @@ public class HomePage extends javax.swing.JFrame {
         setSize(400, 844);
         setResizable(false);
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        WindowChrome.makeBorderless(this);
         setLocationRelativeTo(null);
     }
 
@@ -384,6 +385,8 @@ public class HomePage extends javax.swing.JFrame {
                         address = address.isEmpty() ? userCity : address + ", " + userCity;
                     }
                     new LegalAidPage(userUsername, userName, address, userMobile).setVisible(true);
+                } else if ("About".equals(svcName)) {
+                    new AboutPage().setVisible(true);
                 } else {
                     JOptionPane.showMessageDialog(this,
                             svcName + " section coming soon!", svcName,

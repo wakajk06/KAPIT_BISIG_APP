@@ -29,6 +29,7 @@ public class CreateAccountPage extends javax.swing.JFrame {
         setSize(400, 844);
         setResizable(false);
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        WindowChrome.makeBorderless(this);
         setLocationRelativeTo(null);
     }
 
@@ -185,7 +186,7 @@ public class CreateAccountPage extends javax.swing.JFrame {
         // 110-130 = subtitle
         // 130-160 = gold divider + breathing room
         // ════════════════════════════════════════════════════════════════
-        final int HEADER_H = 160;
+        final int HEADER_H = 128;
 
         JPanel content = new JPanel(null) {
             @Override
@@ -195,7 +196,7 @@ public class CreateAccountPage extends javax.swing.JFrame {
                 g.fillRect(0, HEADER_H, getWidth(), getHeight() - HEADER_H);
             }
         };
-        content.setPreferredSize(new Dimension(400, 1020));
+        content.setPreferredSize(new Dimension(400, 844));
         content.setOpaque(false); // let the scroll pane background show through
 
         // ── HEADER ───────────────────────────────────────────────────────────
@@ -231,21 +232,21 @@ public class CreateAccountPage extends javax.swing.JFrame {
         // Gold separator below brand row
         JSeparator lineBrand = new JSeparator();
         lineBrand.setForeground(new Color(180, 130, 40, 150));
-        lineBrand.setBounds(brandX, 64, 230, 2);
+        lineBrand.setBounds(brandX, 58, 230, 2);
         header.add(lineBrand);
 
         // "Create an Account" title — in the header, below the brand
         JLabel titleLbl = new JLabel("Create an Account");
         titleLbl.setForeground(Color.WHITE);
         titleLbl.setFont(new Font("Arial Black", Font.BOLD, 18));
-        titleLbl.setBounds(16, 72, 350, 30);
+        titleLbl.setBounds(16, 64, 350, 28);
         header.add(titleLbl);
 
         // Subtitle
         JLabel subLbl = new JLabel("Join the Peace and Justice Community");
         subLbl.setForeground(new Color(190, 195, 220));
         subLbl.setFont(new Font("Arial", Font.PLAIN, 12));
-        subLbl.setBounds(16, 104, 340, 18);
+        subLbl.setBounds(16, 94, 340, 18);
         header.add(subLbl);
 
         content.add(header);
@@ -253,13 +254,13 @@ public class CreateAccountPage extends javax.swing.JFrame {
         // ════════════════════════════════════════════════════════════════
         // FORM — starts at y = HEADER_H + padding
         // ════════════════════════════════════════════════════════════════
-        int y = HEADER_H + 16;
+        int y = HEADER_H + 12;
         int LX = 20;
         int FX = 20;
         int FW = 360;
-        int FH = 36;
-        int GAP = 6;
-        int SGAP = 16;
+        int FH = 32;
+        int GAP = 4;
+        int SGAP = 10;
 
         // ── PERSONAL INFORMATION ──────────────────────────────────────────────
         JLabel persHdr = sectionHdr("PERSONAL INFORMATION");
@@ -300,20 +301,20 @@ public class CreateAccountPage extends javax.swing.JFrame {
         PlaceholderPasswordField password = new PlaceholderPasswordField("Create a Password");
         password.setBounds(FX, y, FW, FH);
         content.add(password);
-        y += FH + 22;
+        y += FH + 12;
 
         // Divider
         JSeparator divider = new JSeparator();
         divider.setForeground(DIVIDER);
         divider.setBounds(LX, y, FW, 1);
         content.add(divider);
-        y += 16;
+        y += 10;
 
         // ── ADDRESS INFORMATION ───────────────────────────────────────────────
         JLabel addrHdr = sectionHdr("ADDRESS INFORMATION");
         addrHdr.setBounds(LX, y, 300, 20);
         content.add(addrHdr);
-        y += 26;
+        y += 22;
 
         content.add(lbl("House No. / Street")).setBounds(LX, y, 200, 18);
         y += 18 + GAP;
@@ -341,11 +342,11 @@ public class CreateAccountPage extends javax.swing.JFrame {
         PlaceholderField emergency = new PlaceholderField("Enter a trusted contact number");
         emergency.setBounds(FX, y, FW, FH);
         content.add(emergency);
-        y += FH + 28;
+        y += FH + 16;
 
         // ── CREATE ACCOUNT button ─────────────────────────────────────────────
         RoundButton createBtn = new RoundButton("CREATE ACCOUNT", BLUE_BTN);
-        createBtn.setBounds(50, y, 300, 46);
+        createBtn.setBounds(50, y, 300, 42);
         createBtn.addActionListener(e -> {
             String name = fullName.getText().trim();
             String mail = email.getText().trim();
@@ -387,7 +388,7 @@ public class CreateAccountPage extends javax.swing.JFrame {
             new HomePage(name, user, mail, phone, house, brgy, place).setVisible(true);
         });
         content.add(createBtn);
-        y += 46 + 18;
+        y += 42 + 10;
 
         // ── Back to login link ────────────────────────────────────────────────
         JLabel backLbl = new JLabel("<html>Already have an account? <u>Log In</u></html>",
@@ -404,26 +405,20 @@ public class CreateAccountPage extends javax.swing.JFrame {
             }
         });
         content.add(backLbl);
-        y += 36;
+        y += 180;
 
-        // Update the preferred height so scroll reaches the bottom
+        // Update the preferred height so scroll reaches the bottom even on shorter screens
         content.setPreferredSize(new Dimension(400, y));
 
         // ════════════════════════════════════════════════════════════════
-        // SCROLL PANE — no visible scrollbar (mouse wheel scrolls)
+        // SCROLL PANE
         // ════════════════════════════════════════════════════════════════
         JScrollPane scroll = new JScrollPane(content,
-                JScrollPane.VERTICAL_SCROLLBAR_NEVER,
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
                 JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scroll.setBorder(null);
         scroll.getViewport().setBackground(CREAM_BG);
-        scroll.getVerticalScrollBar().setUnitIncrement(16);
-
-        // Enable mouse-wheel scrolling even without a visible scrollbar
-        content.addMouseWheelListener(e -> {
-            JScrollBar bar = scroll.getVerticalScrollBar();
-            bar.setValue(bar.getValue() + e.getUnitsToScroll() * 16);
-        });
+        WindowChrome.hideScrollbar(scroll);
 
         setContentPane(scroll);
     }

@@ -20,14 +20,18 @@ public class WelcomePage extends javax.swing.JFrame {
      * Creates new form WelcomePage
      */
     public WelcomePage() {
+        setUndecorated(true);
         initComponents();
+        setSize(400, 844);
         setLocationRelativeTo(null);
+        WindowChrome.attachDragAndClose(this, false);
 
         Image img = new ImageIcon("C:/Users/kristine cassandra/Downloads/WelcomePage.png").getImage();
 
-        jLabel1.setIcon(new ImageIcon(img.getScaledInstance(390, 844, Image.SCALE_SMOOTH)));
+        jLabel1.setIcon(new ImageIcon(img.getScaledInstance(400, 844, Image.SCALE_SMOOTH)));
 
         jLabel1.setText("");
+        getContentPane().setBackground(new java.awt.Color(26, 35, 80));
 
         Timer timer = new Timer(5000, e -> {
             new SecondMain().setVisible(true);
@@ -44,7 +48,8 @@ public class WelcomePage extends javax.swing.JFrame {
      */
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
@@ -57,17 +62,15 @@ public class WelcomePage extends javax.swing.JFrame {
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(0, 363, Short.MAX_VALUE))
-        );
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(0, 363, Short.MAX_VALUE)));
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(0, 696, Short.MAX_VALUE))
-        );
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(0, 696, Short.MAX_VALUE)));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
