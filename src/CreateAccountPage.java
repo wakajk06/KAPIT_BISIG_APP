@@ -15,13 +15,13 @@ public class CreateAccountPage extends javax.swing.JFrame {
             .getLogger(CreateAccountPage.class.getName());
 
     private static final Color DARK_NAVY = new Color(26, 35, 80);
-    private static final Color CREAM_BG = new Color(237, 234, 225);
-    private static final Color BLUE_BTN = new Color(13, 110, 190);
+    private static final Color CREAM_BG = new Color(245, 245, 247);
+    private static final Color BLUE_BTN = new Color(0, 122, 255);
     private static final Color FIELD_BG = new Color(255, 255, 255);
-    private static final Color PLACEHOLDER = new Color(170, 170, 170);
+    private static final Color PLACEHOLDER = new Color(160, 160, 166);
     private static final Color GOLD = new Color(220, 170, 50);
     private static final Color SECTION_HDR = new Color(26, 35, 80);
-    private static final Color DIVIDER = new Color(180, 175, 165);
+    private static final Color DIVIDER = new Color(216, 218, 224);
 
     public CreateAccountPage() {
         initComponents();

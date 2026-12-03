@@ -11,7 +11,7 @@ public class AboutPage extends javax.swing.JFrame {
 
     private static final Color DARK_NAVY = new Color(26, 35, 80);
     private static final Color MID_NAVY  = new Color(32, 60, 130);
-    private static final Color CREAM_BG  = new Color(237, 234, 225);
+    private static final Color CREAM_BG  = new Color(245, 245, 247);
     private static final Color GOLD      = new Color(220, 170, 50);
     private static final Color TEXT_DARK = new Color(32, 38, 62);
     private static final Color BORDER_C  = new Color(210, 212, 224);

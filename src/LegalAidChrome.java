@@ -1,13 +1,15 @@
 import java.awt.*;
 import javax.swing.*;
 
-/** Shared cream-and-navy look used by the legal aid screens. */
+/** Shared Apple-inspired clean look used by the Legal Aid and Reports screens. */
 final class LegalAidChrome {
 
     static final Color DARK_NAVY = new Color(26, 35, 80);
-    static final Color CREAM_BG = new Color(237, 234, 225);
-    static final Color BLUE_BTN = new Color(13, 110, 190);
-    static final Color FIELD_FG = new Color(30, 30, 50);
+    static final Color CREAM_BG = new Color(245, 245, 247);
+    static final Color BLUE_BTN = new Color(0, 122, 255);
+    static final Color BLUE_HOVER = new Color(0, 106, 224);
+    static final Color BLUE_PRESS = new Color(0, 88, 190);
+    static final Color FIELD_FG = new Color(28, 28, 30);
 
     private LegalAidChrome() {
     }
@@ -41,17 +43,22 @@ final class LegalAidChrome {
         JPanel header = new JPanel(null) {
             @Override
             protected void paintComponent(Graphics g) {
-                g.setColor(DARK_NAVY);
-                g.fillRect(0, 0, getWidth(), getHeight());
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(DARK_NAVY);
+                g2.fillRect(0, 0, getWidth(), getHeight());
+                g2.setColor(new Color(255, 255, 255, 24));
+                g2.fillRect(0, getHeight() - 1, getWidth(), 1);
+                g2.dispose();
             }
         };
         header.setBounds(0, 0, 400, 70);
         header.setOpaque(false);
 
-        JLabel back = new JLabel("\u2190");
-        back.setForeground(Color.WHITE);
-        back.setFont(new Font("Arial", Font.BOLD, 22));
-        back.setBounds(14, 20, 36, 30);
+        JLabel back = new JLabel("\u2039");
+        back.setForeground(new Color(255, 255, 255, 235));
+        back.setFont(new Font(WindowChrome.FONT_FAMILY, Font.PLAIN, 30));
+        back.setBounds(14, 16, 32, 34);
         back.setCursor(new Cursor(Cursor.HAND_CURSOR));
         back.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
@@ -63,18 +70,34 @@ final class LegalAidChrome {
 
         JLabel label = new JLabel(title);
         label.setForeground(Color.WHITE);
-        label.setFont(new Font("Arial", Font.BOLD, 16));
-        label.setBounds(54, 20, 320, 30);
+        label.setFont(new Font(WindowChrome.FONT_FAMILY, Font.BOLD, 17));
+        label.setBounds(50, 20, 304, 30);
         header.add(label);
         return header;
     }
 
     static JButton button(String text) {
-        JButton button = new JButton(text);
-        button.setBackground(BLUE_BTN);
+        JButton button = new JButton(text) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                Color bg = !isEnabled() ? new Color(180, 184, 192)
+                        : getModel().isPressed() ? BLUE_PRESS
+                        : getModel().isRollover() ? BLUE_HOVER : BLUE_BTN;
+                g2.setColor(bg);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 14, 14);
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
         button.setForeground(Color.WHITE);
-        button.setFont(new Font("Arial", Font.BOLD, 13));
+        button.setFont(new Font(WindowChrome.FONT_FAMILY, Font.BOLD, 13));
+        button.setOpaque(false);
+        button.setContentAreaFilled(false);
+        button.setBorderPainted(false);
         button.setFocusPainted(false);
+        button.setRolloverEnabled(true);
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
         return button;
     }
@@ -92,7 +115,6 @@ final class LegalAidChrome {
     }
 
     static boolean confirm(Component parent, String message) {
-        return JOptionPane.showConfirmDialog(parent, message, "Legal Aid", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+        return JOptionPane.showConfirmDialog(parent, message, "Confirm", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
     }
 }
-

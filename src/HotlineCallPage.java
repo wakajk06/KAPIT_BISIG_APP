@@ -10,7 +10,7 @@ public class HotlineCallPage extends javax.swing.JFrame {
 
     private static final Color DARK_NAVY = new Color(26, 35, 80);
     private static final Color TILE = new Color(18, 52, 112);
-    private static final Color CREAM_BG = new Color(237, 234, 225);
+    private static final Color CREAM_BG = new Color(245, 245, 247);
     private static final Color BLUE_BTN = new Color(13, 110, 190);
     private static final Color FIELD_FG = new Color(30, 30, 50);
 

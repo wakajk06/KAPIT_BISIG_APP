@@ -17,7 +17,7 @@ public class ProfilePage extends javax.swing.JFrame {
 
     // ── Colours ───────────────────────────────────────────────────────────────
     private static final Color DARK_NAVY  = new Color(26, 35, 80);
-    private static final Color CREAM_BG   = new Color(237, 234, 225);
+    private static final Color CREAM_BG   = new Color(245, 245, 247);
     private static final Color BLUE_BTN   = new Color(13, 110, 190);
     private static final Color FIELD_BG   = new Color(255, 255, 255);
     private static final Color LABEL_FG   = new Color(60, 60, 80);

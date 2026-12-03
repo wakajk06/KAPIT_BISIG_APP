@@ -20,9 +20,9 @@ public class HomePage extends javax.swing.JFrame {
     // ── Colours ───────────────────────────────────────────────────────────────
     private static final Color DARK_NAVY = new Color(26, 35, 80);
     private static final Color MID_NAVY = new Color(32, 60, 130);
-    private static final Color CREAM_BG = new Color(237, 234, 225);
-    private static final Color BTN_COLOR = new Color(28, 68, 140); // button bg
-    private static final Color BTN_HOVER = new Color(20, 50, 110);
+    private static final Color CREAM_BG = new Color(245, 245, 247);
+    private static final Color BTN_COLOR = Color.WHITE;
+    private static final Color BTN_HOVER = new Color(240, 243, 248);
     private static final Color GOLD = new Color(220, 170, 50);
     private static final Color WHITE = Color.WHITE;
 
@@ -132,54 +132,52 @@ public class HomePage extends javax.swing.JFrame {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                         RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(BTN_COLOR);
+                boolean hovered = Boolean.TRUE.equals(getClientProperty("hovered"));
+                g2.setColor(hovered ? BTN_HOVER : BTN_COLOR);
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 18, 18);
+                g2.setColor(new Color(224, 226, 232));
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 18, 18);
                 g2.dispose();
             }
         };
         btn.setOpaque(false);
         btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        // Icon area (left square block, slightly lighter)
+        // Icon badge (left rounded navy pill)
         JPanel iconArea = new JPanel(null) {
             @Override
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                         RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(MID_NAVY);
+                g2.setColor(DARK_NAVY);
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 14, 14);
                 g2.dispose();
             }
         };
         iconArea.setOpaque(false);
-        iconArea.setBounds(8, 6, 50, 52);
+        iconArea.setBounds(10, 9, 46, 46);
 
-        ImageIcon icon = loadIcon(iconFile, 32, 32);
+        ImageIcon icon = loadIcon(iconFile, 28, 28);
         JLabel iconLbl = new JLabel(icon, SwingConstants.CENTER);
-        iconLbl.setBounds(0, 0, 52, 52);
+        iconLbl.setBounds(0, 0, 46, 46);
         iconArea.add(iconLbl);
 
-        // Vertical divider line
-        JPanel divLine = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                g.setColor(new Color(255, 255, 255, 60));
-                g.fillRect(0, 0, getWidth(), getHeight());
-            }
-        };
-        divLine.setBounds(60, 10, 2, 44);
-        divLine.setOpaque(false);
-
         // Label
-        JLabel textLbl = new JLabel(label, SwingConstants.CENTER);
-        textLbl.setForeground(WHITE);
-        textLbl.setFont(new Font("Arial", Font.BOLD, 17));
-        textLbl.setBounds(66, 0, 278, 64);
+        JLabel textLbl = new JLabel(label, SwingConstants.LEFT);
+        textLbl.setForeground(new Color(28, 28, 30));
+        textLbl.setFont(new Font(WindowChrome.FONT_FAMILY, Font.BOLD, 16));
+        textLbl.setBounds(72, 0, 230, 64);
+
+        // Chevron
+        JLabel chevron = new JLabel("\u203A", SwingConstants.CENTER);
+        chevron.setForeground(new Color(174, 174, 178));
+        chevron.setFont(new Font(WindowChrome.FONT_FAMILY, Font.PLAIN, 24));
+        chevron.setBounds(318, 0, 28, 64);
 
         btn.add(iconArea);
-        btn.add(divLine);
         btn.add(textLbl);
+        btn.add(chevron);
 
         // Hover effect
         btn.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -233,13 +231,6 @@ public class HomePage extends javax.swing.JFrame {
                 // Navy fill
                 g2.setColor(DARK_NAVY);
                 g2.fillRect(0, 0, getWidth(), getHeight());
-
-                // Faint decorative icon silhouettes (top right area)
-                g2.setColor(new Color(255, 255, 255, 18));
-                g2.setFont(new Font("Arial", Font.BOLD, 56));
-                g2.drawString("\u2696", 300, 90); // scales
-                g2.setFont(new Font("Arial", Font.BOLD, 44));
-                g2.drawString("\u260E", 240, 70); // phone
                 g2.dispose();
             }
         };

@@ -10,7 +10,7 @@ import javax.swing.*;
 public class HealthcarePage extends JFrame {
 
     private static final Color DARK_NAVY = new Color(26, 35, 80);
-    private static final Color CREAM_BG = new Color(237, 234, 225);
+    private static final Color CREAM_BG = new Color(245, 245, 247);
     private static final Color FIELD_FG = new Color(30, 30, 50);
 
     private static final String[][] HOSPITALS = {
